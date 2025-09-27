@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* .offcanvas-backdrop.show {
+  @apply bg-black/40 backdrop-blur-sm;
+} */
+/* Off-canvas Styles */
+.offcanvas-right {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 300px; /* Width of the off-canvas */
+  height: 100%;
+  background-color: white;
+  box-shadow: -4px 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+  transform: translateX(100%); /* Initially offscreen */
+  transition: transform 0.3s ease; /* Smooth transition */
+}
+
+.offcanvas-right.open {
+  transform: translateX(0); /* Slide in */
+}
+
+/* Main content shift effect */
+.main-content {
+  transition: padding-left 0.3s ease; /* Smooth content shift */
+}
+
+/* Apply shift when off-canvas is open */
+.main-content.shifted {
+  padding-left: 300px; /* Adjust this width based on the off-canvas width */
+}
+
+/* Blurring effect when off-canvas is open */
+.main-content.shifted {
+  filter: blur(3px); /* Optional, can add a blur effect */
+  transition: filter 0.3s ease;
+}
+
+/* Overlay Styles */
+.fixed {
+  position: fixed;
+}
+
+.inset-0 {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.bg-black {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.z-40 {
+  z-index: 40;
+}
+/* Additional styles if needed */
+
+/* Sidebar width for small screens when open */
+.w-80 {
+  width: 320px; /* Set this to your preferred sidebar width */
+}
+
+/* Ensure the content smoothly transitions */
+.main-content {
+  transition: margin-left 0.3s ease-in-out;
+}
+
+.main-content.shifted {
+  margin-left: 320px; /* Adjust based on sidebar width */
+}
